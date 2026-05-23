@@ -1,0 +1,447 @@
+<html>
+    <head>
+        <link rel = "stylesheet" href="style.css">
+        <link rel = "stylesheet" href="style3.css">
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>WovenWonders</title>
+        <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+        <script type="module" src="database.js"></script>
+        <script>
+            function checkLogin() {
+            // 1. Check if the user is logged in (looking for a saved key like 'isLoggedIn' or 'user')
+                const user = localStorage.getItem('isLoggedIn'); 
+                if (user === 'true') {
+                // If logged in, go to the commission page
+                window.location.href = 'commission.html';
+                } else {
+                // 2. Show the message
+                alert("You are not registered or logged in yet. Please create an account to continue.");
+        
+                // 3. Direct them to the create account/Sign Up page
+                window.location.href = 'SignUp.html';
+                }
+            }
+        </script>
+        <style>
+            body {
+                background-color: #FDF8F3;
+                overflow: hidden;
+            }
+
+            .navi {
+                width: 100%;
+                background-color: #FDF8F3;
+                border-bottom: 2px solid #E8D5C4;
+                position: fixed;
+                top: 0;
+                left: 0;
+                z-index: 1000;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 10px 5%;
+                box-sizing: border-box;
+            }
+
+            .navi-checkbox { display: none; } /* Hide the actual checkbox */
+
+            .logo-container {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                width: auto;
+            }
+
+            .ww {
+                font-size: 1.5rem;
+                white-space: nowrap;
+            }
+
+            .ww-span {
+                color: #B84A1E;
+            }
+
+            /* --- Desktop Navigation --- */
+            .navbar {
+                display: flex;
+                list-style: none;
+                align-items: center;
+                gap: 30px;
+            }
+
+            .link {
+                text-decoration: none;
+                color: #333;
+                font-weight: 500;
+                transition: color 0.3s;
+            }
+
+            .link:hover { color: #B84A1E; }
+
+            .strtcreate {
+                background-color: #000;
+                color: #fff;
+                border: none;
+                padding: 10px 20px;
+                border-radius: 5px;
+                cursor: pointer;
+            }
+
+            /* --- Mobile Menu Toggle Button (Hidden on Desktop) --- */
+            .navi-button {
+                display: none;
+                cursor: pointer;
+                height: 30px;
+                width: 30px;
+            }
+
+            /* Simple CSS Hamburger Icon */
+            .navi-icon {
+                position: relative;
+                margin-top: 14px;
+            }
+
+            .navi-icon, .navi-icon::before, .navi-icon::after {
+                width: 25px;
+                height: 2px;
+                background-color: #333;
+                display: inline-block;
+            }
+            
+            .navi-icon::before, .navi-icon::after {
+                content: "";
+                position: absolute;
+                left: 0;
+                transition: all .2s;
+                }
+            .navi-icon::before { top: -8px; }
+            
+            .navi-icon::after { top: 8px; }
+
+            /* --- RESPONSIVE MOBILE STYLES --- */
+            @media screen and (max-width: 768px) {
+                .navi { 
+                    padding: 15px 20px; 
+                    top: 92vh; 
+                    position: fixed; 
+                    height: 50px; 
+                    border-top: 2px solid #E8D5C4; 
+                }
+    
+                .logo-container { width: 100%; }
+
+                .strtcreate { 
+                    width: auto; 
+                    padding: 8px 8px; 
+                    font-size: 12px; 
+                }
+
+                .navi-button { display: block;}
+
+                .navbar {/* Hidden by default */
+                    position: fixed;
+                    top: 50vh;
+                    right: 0;
+                    width: 22%;
+                    z-index: 1001;
+                    background-color: #FDF8F3;
+                    flex-direction: column;
+                    padding: 15px 0;
+                    border-top: 2px solid #E8D5C4;
+                    max-height: 0;
+                    overflow: hidden;
+                    opacity: 0;
+                    transition: all 0.4s ease-in-out;
+                    box-shadow: 0 2px 5px #E8D5C4;
+                }
+
+                .navbar li a{
+                    width: 100%;
+                    text-align: center;
+                    padding: 15px 0;
+                    font-size: 15px;
+                }
+
+                /* When checkbox is checked, show the menu */
+                .navi-checkbox:checked ~ .navbar {
+                    max-height: 500px;
+                    opacity: 1;
+                }
+
+                /* Hamburger Animation to 'X' */
+                .navi-checkbox:checked + .logo-container .navi-icon { background-color: transparent; }
+                .navi-checkbox:checked + .logo-container .navi-icon::before { top: 0; transform: rotate(135deg); }
+                .navi-checkbox:checked + .logo-container .navi-icon::after { top: 0; transform: rotate(-135deg); }
+
+                .reviews {
+                    grid-template-columns: 1fr 1fr 1fr 1fr; /* 2x2 grid on small mobile */
+                    margin-bottom: 20px;
+                    margin-top: 20px;
+                }
+
+                .rev {
+                    font-size: 1.5rem;
+                }
+
+                .revtxt {
+                    font-size: 0.7rem;
+                }
+
+                .stat-card {
+                    padding: 15px;
+                }
+    
+                .stats-section {
+                    margin-top: 400px;
+                }
+
+                .features-list {
+                    grid-template-columns: 1fr 1fr 1fr; /* 2x2 grid on small mobile */
+                    text-align: center;
+                }
+
+                .feature-item {
+                    height: auto;
+                }
+
+                .intro-text {
+                    margin-bottom: 20px;
+                }
+
+                .num {
+                    font-size: 1.5rem;
+                }
+
+                .lyr1, .lyr2 {
+                    font-size: 0.8rem;
+                    letter-spacing: 0.02em;
+                }
+                
+                .hoverback {
+                    position: fixed;
+                    bottom: 55px;
+                    z-index: 1002;
+                    left: 20px;
+                }
+
+                .helpme {
+                    width: 100%;
+                    height: auto;
+                    margin-top: 0px;
+                    margin-bottom: 100px;
+                }
+
+                .slp, .slptxt {
+                    text-align: center;
+                    align-items: center;
+                }
+
+                .slp {font-size: 22px;}
+
+                .slbtn {
+                    display: block;
+                    margin: 20px auto 0 auto;
+                }
+
+                .left, .right {
+                    margin-top: 0px;
+                    flex: 1 1 100%; /* Stacks vertically */
+                    text-align: center;
+                }
+
+                .p1, .txt, .txt2, .btn1 {
+                    margin-left: 0;
+                }
+
+                .p1 {
+                    font-size: 2.5rem;
+                    line-height: 1;
+                }
+
+                .btn1, .btn2 {
+                    display: inline-block;
+                    margin: 20px;
+                }
+    
+                .rdprogbar {
+                    margin: 10px auto;
+                }
+
+                .step-item {
+                    margin-top: 0;
+                    display: flex;
+                }
+
+                .steplayout {margin-bottom: 200px;}
+
+                .section-label {
+                    margin-top: 0;
+                    margin-bottom: 15px;
+                }
+
+                .step-item {margin-bottom: 5px;}
+
+                .step-item h3 {
+                    font-size: 19px; 
+                    margin-bottom: 0;
+                }
+
+                .step-item p {font-size: 11px;}
+                
+                .promo-card h2 {font-size: 20;}
+
+                .promo-card p {font-size: 14;}
+
+                .promo-card {
+                    width: auto;
+                    margin-bottom: 200px;
+                }
+
+                .container {margin-bottom: 100px;}
+
+                .right {
+                    display: none;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <section class="home" id="home">
+            <nav class="navi">
+            <input type="checkbox" id="navi-toggle" class="navi-checkbox">   
+            <div class="logo-container">
+                <div class="ww"><b>Woven</b><span class="ww-span"><b>Wonders</b></span></div>
+                    <label for="navi-toggle" class="navi-button">
+                        <span class="navi-icon">&nbsp;</span>
+                    </label>
+                </div>
+                <ul class="navbar">
+                    <li><a class="link" href="market.html">Marketplace</a></li>
+                    <li><a class="link" href="#how">How it works</a></li>
+                    <li><a class="link" href="#seller">Sellers</a></li>
+                    <li><a class="link" href="#bdy1">About</a></li>
+                    <li><button class="strtcreate" type="button" onclick="window.location.href='SignUp.html'">Start Creating</button></li>
+                </ul>
+            </nav>
+            <div class="back">
+                    <a class="hoverback" href="#home">&larr;BACK</a>
+                </div>
+            <div class="layout">
+                <div class="left">
+                    <p class="txt">Handcrafted - Custom - Yours</p>
+                    <p class="p1">Your sketch, <span class="p2"><b>stitched</b></span><span class="p3">life.</span>
+                    <p class="txt2">Commission one-of-a-kind handmade crochet pieces<br> from skilled artisans. Upload your design idea and
+                    <br> watch it come to life, stitch by stitch.</p>
+                    <button class="btn1" type="button" onclick="checkLogin()">Commission a Piece</button>
+                    <button class="btn2" type="button" onclick="window.location.href='SignIn.html'">Become a Seller</button>
+                </div>
+                <div class="right">
+                <div class="circle">
+                    <div class="picholder">
+                        <img class="bearpic" src="images/bear.png">
+                        <span class="atxt">Custom Amigurumi Bear</span>
+                        <span class="inprog">In Progress</span>
+                        <p class="txt3">By Maria C.Est. delivery: 7 days</p>
+                        <div class="rdprogbar">
+                            <div class="fill"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="bdy1" class="stats-section">
+            <div class="container1">
+                <div class="reviews">
+                    <div class="stat-card">
+                        <p class="rev"><b>1,200</b> +</p>
+                        <p class="revtxt">Commissions Completed</p>
+                    </div>
+                    <div class="stat-card">
+                        <p class="rev"><b>340</b> +</p>
+                        <p class="revtxt">Skilled Artisans</p>
+                    </div>
+                    <div class="stat-card">
+                        <p class="rev"><b>98%</b></p>
+                        <p class="revtxt">Happy Customers</p>
+                    </div>
+                    <div class="stat-card">
+                        <p class="rev"><b>50</b> +</p>
+                        <p class="revtxt">Crochet Styles</p>
+                    </div>
+                </div>
+            </div>
+            <div class="intro-text">
+                <p class="header-label">What makes us different</p>
+                <h2 class="t1">Built for<br> custom craft.</h2>
+            </div>
+            <ul class="features-list">
+                <li class="feature-item">
+                    <span class="num">01</span>
+                    <h3 class="lyr1">Sketch-to-Stitch Upload</h3>
+                    <p class="lyr2">Upload your sketch directly to your artisans.</p>
+                </li>
+                <li class="feature-item">
+                    <span class="num">02</span>
+                    <h3 class="lyr1">Live Progress Tracking</h3>
+                    <p class="lyr2">Receive real-time photo updates.</p>
+                </li>
+                <li class="feature-item">
+                    <span class="num">03</span>
+                    <h3 class="lyr1">Flexible Payments</h3>
+                    <p class="lyr2">Pay online or cash on delivery.</p>
+                </li>
+            </ul>
+        </section>
+
+        <section id="how" class="how-it-works">
+            <div class="container1">
+                <div class="how-wrapper">
+                    <div class="steplayout">
+                        <h2 class="section-label">HOW IT WORKS</h2>
+                        <div class="step-item">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h3>Upload your sketch</h3>
+                                <p>Draw your idea, upload it, and describe the size, color, and material you have in mind.</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <h3>Get matched with an artisan</h3>
+                                    <p>We connect you with a skilled crocheter whose style matches your vision perfectly.</p>
+                                </div>
+                            </div>
+                        <div class="step-item">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h3>Track every stitch</h3>
+                                <p>Follow the progress with photo updates, then receive your unique handcrafted piece.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-column">
+                        <div class="promo-card">
+                            <img src="needle-icon.png" alt="Crafting Icon" class="card-icon">
+                            <h2>Crafted with care, delivered with love.</h2>
+                            <p>Every WovenWonders piece is made by hand, just for you.</p>
+                        </div>
+                    </div>
+                </div> 
+            </div>
+        </section>
+
+        <section id="seller" class="sellerintro">
+            <div class="layout">
+                <div class="slleft">
+                    <p class="slp">Join our community of talented crocheters and<br> bring custom creations to customers worldwide.</p>
+                    <p class="slptxt">Skilled artisans, <b>stitching</b> your vision to life.</p>
+                    <button class="slbtn" type="button" onclick="window.location.href='SignUp.html'">Register Account</button>
+                </div>
+                <img class="helpme" src="images/helpme.jpg" alt="">
+            </div>
+        </section>
+    </body>
+</html>
